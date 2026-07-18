@@ -125,12 +125,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </div>
             ) : (
               <>
-                <Link
+                {/* <Link
                   href="/login"
                   className="text-sm font-medium text-slate-600 transition hover:text-slate-900"
                 >
                   Masuk
-                </Link>
+                </Link> */}
                 <Link
                   href="/login"
                   className="rounded-full bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 shadow-sm"
