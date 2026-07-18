@@ -12,7 +12,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Pantau status login secara realtime
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       setLoading(false);
@@ -21,7 +20,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     return () => unsubscribe();
   }, []);
 
-  // Menutup dropdown otomatis jika mengklik di luar area menu profil
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -46,7 +44,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-slate-50 text-slate-900 relative">
       {/* Navbar Bersih & Dinamis */}
       <nav className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
@@ -59,10 +57,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
           <div className="flex items-center gap-4">
             {loading ? (
-              // Tampilan skeleton saat Firebase sedang loading data session
               <div className="h-9 w-24 animate-pulse rounded-full bg-slate-200" />
             ) : user ? (
-              /* Tampilan jika USER SUDAH LOGIN dengan Dropdown */
               <div className="relative" ref={dropdownRef}>
                 <button
                   onClick={() => setIsDropdownOpen(!isDropdownOpen)}
@@ -81,11 +77,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         user.email?.charAt(0).toUpperCase()}
                     </div>
                   )}
-
                   <span className="hidden text-sm font-medium text-slate-700 sm:block max-w-[120px] truncate">
                     {user.displayName || "Siswa"}
                   </span>
-
                   <svg
                     className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${
                       isDropdownOpen ? "rotate-180" : ""
@@ -103,7 +97,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   </svg>
                 </button>
 
-                {/* Konten Menu Dropdown */}
                 {isDropdownOpen && (
                   <div className="absolute right-0 mt-2 w-56 origin-top-right rounded-2xl border border-slate-200 bg-white p-2 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
                     <div className="px-3 py-2 border-b border-slate-100 mb-1">
@@ -114,61 +107,30 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                         {user.email}
                       </p>
                     </div>
-
-                    {/* Menu Akses Dashboard */}
                     <Link
                       href="/dashboard"
                       onClick={() => setIsDropdownOpen(false)}
                       className="flex w-full items-center rounded-xl px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 font-medium transition"
                     >
-                      <svg
-                        className="mr-2 h-4 w-4 text-slate-400"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z"
-                        />
-                      </svg>
                       Dashboard Kursus
                     </Link>
-
-                    {/* Tombol Keluar Akun */}
                     <button
                       onClick={handleLogout}
                       className="flex w-full items-center rounded-xl px-3 py-2 text-sm text-red-600 hover:bg-red-50 font-medium transition"
                     >
-                      <svg
-                        className="mr-2 h-4 w-4 text-red-400"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-                        />
-                      </svg>
                       Keluar
                     </button>
                   </div>
                 )}
               </div>
             ) : (
-              /* Tampilan jika USER BELUM LOGIN */
               <>
-                {/* <Link
+                <Link
                   href="/login"
                   className="text-sm font-medium text-slate-600 transition hover:text-slate-900"
                 >
                   Masuk
-                </Link> */}
+                </Link>
                 <Link
                   href="/login"
                   className="rounded-full bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 shadow-sm"
@@ -183,6 +145,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Konten Halaman */}
       <main>{children}</main>
+
+      {/* FLOAT WHATSAPP BUTTON */}
+      <a
+        href="https://wa.me/6288294445551" // GANTI DENGAN NOMOR WA ANDA
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-[9999] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110 hover:bg-[#20bd5a]"
+      >
+        {/* Paste SVG Ikon WhatsApp di sini */}
+        <svg className="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.945 0c3.171.001 6.152 1.234 8.394 3.477 2.242 2.242 3.472 5.224 3.47 8.397-.006 6.548-5.344 11.89-11.894 11.89a11.815 11.815 0 01-5.726-1.48L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.743 1.451 5.405 0 9.801-4.341 9.805-9.677.002-2.585-1.002-5.016-2.829-6.843A9.637 9.637 0 0011.942 1.35c-5.407 0-9.804 4.342-9.808 9.68-.001 1.714.453 3.39 1.313 4.873l-.998 3.642 3.733-.977zm11.372-5.413c-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.148-.669.149-.198.297-.766.966-.941 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.15-.173.199-.297.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.611-.915-2.206-.242-.58-.487-.501-.669-.51-.173-.009-.371-.01-.57-.01-.198 0-.52.074-.792.372-.271.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.289.173-1.414-.074-.124-.272-.198-.57-.347z" />
+        </svg>
+      </a>
     </div>
   );
 }

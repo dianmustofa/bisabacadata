@@ -118,9 +118,16 @@ export default function Home() {
           </div>
 
           <div className="mt-6">
-            <button className="w-full sm:w-auto rounded-full bg-slate-900 px-8 py-3.5 text-sm font-bold text-white shadow-md hover:bg-slate-800 transition">
-              Daftar & Amankan Slot Kelas
-            </button>
+            <a
+              href="https://wa.me/6288294445551" // GANTI DENGAN NOMOR WA ANDA
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block w-full sm:w-auto"
+            >
+              <button className="w-full rounded-full bg-slate-900 px-8 py-3.5 text-sm font-bold text-white shadow-md hover:bg-slate-800 transition">
+                Daftar & Amankan Slot Kelas
+              </button>
+            </a>
           </div>
         </div>
       </section>
